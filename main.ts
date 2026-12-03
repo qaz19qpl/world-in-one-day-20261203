@@ -9,7 +9,6 @@ import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outDir, { recursive: true });
-chmodSync(outDir, 0o755);
 const dest = join(outDir, "entry.png");
 copyFileSync(join(here, "entry.png"), dest);
 chmodSync(dest, 0o644);
